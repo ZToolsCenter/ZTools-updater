@@ -41,7 +41,7 @@
 
 ### Windows
 
-假设您的应用安装在 `C:\Program Files\zTools`，更新文件下载到了 `C:\Temp\update`。
+Windows AMD64 和 ARM64 构建产物分别位于 `dist/win-amd64` 和 `dist/win-arm64`。假设您的应用安装在 `C:\Program Files\zTools`，更新文件下载到了 `C:\Temp\update`。
 
 ```powershell
 .\dist\win-amd64\ztools-updater.exe ^
@@ -50,6 +50,17 @@
   --unpacked-src "C:\Temp\update\app.asar.unpacked" ^
   --unpacked-dst "C:\Program Files\zTools\resources\app.asar.unpacked" ^
   --app "C:\Program Files\zTools\zTools.exe"
+```
+
+在 Windows ARM64 上，将可执行文件路径替换为 `dist\win-arm64\ztools-updater.exe`。
+
+## 构建
+
+```bash
+make build-win-amd64 # 仅构建 Windows AMD64
+make build-win-arm64 # 仅构建 Windows ARM64
+make build-win       # 构建两种 Windows 架构
+make all             # 构建 macOS Universal 和两种 Windows 架构
 ```
 
 ## Node.js (Electron) 集成示例
